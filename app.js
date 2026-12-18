@@ -1,0 +1,271 @@
+/**
+ * メイン制御スクリプト（app.js）
+ * - スクロール連動ステージの切り替え（IntersectionObserver）
+ * - 追従ナビ・チートシートバー・縦進捗レールの更新
+ * - テスト範囲チェックリストの描画と保存
+ * - 「＋」補足解説モーダルの開閉制御
+ */
+(function () {
+  "use strict";
+
+  const CHECKLIST_STORAGE_KEY = "c_exam_checklist_v1";
+
+  /**
+   * テスト範囲チェックリストを描画し、チェック状態を localStorage に保存する
+   */
+  function initChecklist() {
+    const grid = document.getElementById("checklist-grid");
+    const countEl = document.getElementById("checklist-count");
+    const fillEl = document.getElementById("checklist-fill");
+    const items = (window.STUDY_DATA && window.STUDY_DATA.checklist) || [];
+    if (!grid || items.length === 0) return;
+
+    let checkedMap = {};
+    try {
+      const saved = localStorage.getItem(CHECKLIST_STORAGE_KEY);
+      if (saved) checkedMap = JSON.parse(saved);
+    } catch (e) {
+      checkedMap = {};
+    }
+
+    function updateProgress() {
+      const done = items.filter((it) => !!checkedMap[it.id]).length;
+      const pct = Math.round((done / items.length) * 100);
+      if (countEl) countEl.textContent = `${done} / ${items.length} 完了`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+    }
+
+    grid.innerHTML = items.map((it) => {
+      const isChecked = !!checkedMap[it.id];
+      return `
+        <label class="check-item ${isChecked ? "is-done" : ""}" data-chk-wrap="${it.id}">
+          <input type="checkbox" data-chk-id="${it.id}" ${isChecked ? "checked" : ""}>
+          <span>${it.label}</span>
+          <a class="check-jump" href="${it.chapter}">復習→</a>
+        </label>
+      `;
+    }).join("");
+
+    grid.querySelectorAll("[data-chk-id]").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        const id = cb.getAttribute("data-chk-id");
+        checkedMap[id] = cb.checked;
+        const wrap = grid.querySelector(`[data-chk-wrap="${id}"]`);
+        if (wrap) wrap.classList.toggle("is-done", cb.checked);
+        try {
+          localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(checkedMap));
+        } catch (e) {
+          // ストレージ制限時は無視
+        }
+        updateProgress();
+      });
+    });
+
+    updateProgress();
+  }
+
+  /**
+   * 追従チートシートバーとナビゲーションのアクティブ状態を更新する
+   */
+  function initNavigationAndCheatBar() {
+    const cheatTag = document.getElementById("cheat-tag");
+    const cheatFormula = document.getElementById("cheat-formula");
+    const cheatDrawer = document.getElementById("cheat-drawer");
+    const cheatToggle = document.getElementById("cheat-toggle");
+    const railFill = document.getElementById("rail-fill");
+    const backBtn = document.getElementById("back-to-top");
+    const sheets = (window.STUDY_DATA && window.STUDY_DATA.cheatSheets) || {};
+
+    if (cheatToggle && cheatDrawer) {
+      cheatToggle.addEventListener("click", () => {
+        const isOpen = cheatDrawer.classList.toggle("is-open");
+        cheatToggle.setAttribute("aria-expanded", String(isOpen));
+        cheatToggle.textContent = isOpen ? "閉じる ▴" : "メモを見る ▾";
+      });
+    }
+
+    if (backBtn) {
+      backBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    let currentChapter = "";
+    function setActiveChapter(chId) {
+      if (!chId || chId === currentChapter) return;
+      currentChapter = chId;
+
+      const sheet = sheets[chId] || sheets.top;
+      if (sheet) {
+        document.documentElement.style.setProperty("--active-color", sheet.color);
+        document.documentElement.style.setProperty("--active-soft", sheet.soft);
+        if (cheatTag) cheatTag.textContent = sheet.tag;
+        if (cheatFormula) cheatFormula.textContent = sheet.formula;
+        if (cheatDrawer) cheatDrawer.textContent = sheet.detail;
+      }
+
+      document.querySelectorAll("[data-nav]").forEach((el) => {
+        el.classList.toggle("is-active", el.getAttribute("data-nav") === chId);
+      });
+      document.querySelectorAll("[data-rail]").forEach((el) => {
+        el.classList.toggle("is-active", el.getAttribute("data-rail") === chId);
+      });
+    }
+
+    const sections = Array.from(document.querySelectorAll("[data-observe-chapter]"));
+    function updateOnScroll() {
+      const scrollY = window.scrollY || window.pageYOffset;
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docH > 0 ? Math.min(100, Math.max(0, (scrollY / docH) * 100)) : 0;
+      if (railFill) railFill.style.height = `${pct}%`;
+      if (backBtn) backBtn.classList.toggle("is-visible", scrollY > 420);
+
+      // 画面上部から約1/3の位置にかかっている章を現在章とする
+      const probe = scrollY + window.innerHeight * 0.32;
+      let activeId = "top";
+      sections.forEach((sec) => {
+        if (sec.offsetTop <= probe) {
+          activeId = sec.getAttribute("data-observe-chapter");
+        }
+      });
+      setActiveChapter(activeId);
+    }
+
+    window.addEventListener("scroll", updateOnScroll, { passive: true });
+    updateOnScroll();
+  }
+
+  /**
+   * 第1〜5章のスクロール連動ステージ（Scrollytelling）を初期化する
+   */
+  function initScrollytelling() {
+    if (!window.STUDY_SCENES) return;
+
+    // 初期描画（全章の Step 0 を表示）
+    ["ch1", "ch2", "ch3", "ch4", "ch5"].forEach((ch) => {
+      window.STUDY_SCENES.render(ch, 0);
+    });
+
+    function activateStep(ch, idx) {
+      window.STUDY_SCENES.render(ch, idx);
+      document.querySelectorAll(`[data-step^="${ch}:"]`).forEach((card) => {
+        const cardIdx = Number(card.getAttribute("data-step").split(":")[1]);
+        card.classList.toggle("is-active", cardIdx === idx);
+      });
+    }
+
+    // ステージ上のドットをクリックしても該当ステップにジャンプ可能にする
+    document.querySelectorAll("[data-jump-step]").forEach((dot) => {
+      dot.addEventListener("click", () => {
+        const [ch, idxStr] = dot.getAttribute("data-jump-step").split(":");
+        const idx = Number(idxStr);
+        activateStep(ch, idx);
+        const card = document.querySelector(`[data-step="${ch}:${idx}"]`);
+        if (card) {
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      });
+    });
+
+    // ステージ再生・一時停止・フェーズジャンプのイベント委譲
+    document.addEventListener("click", (ev) => {
+      const replayBtn = ev.target.closest("[data-replay]");
+      if (replayBtn) {
+        window.STUDY_SCENES.replay(replayBtn.getAttribute("data-replay"));
+        return;
+      }
+      const pauseBtn = ev.target.closest("[data-pause]");
+      if (pauseBtn) {
+        window.STUDY_SCENES.togglePause(pauseBtn.getAttribute("data-pause"));
+        return;
+      }
+      const phaseBtn = ev.target.closest("[data-phase-jump]");
+      if (phaseBtn) {
+        const [ch, pIdx] = phaseBtn.getAttribute("data-phase-jump").split(":");
+        window.STUDY_SCENES.goToPhase(ch, Number(pIdx));
+      }
+    });
+
+    // IntersectionObserver で画面中央付近に入ったカードをアクティブにする
+    const cards = document.querySelectorAll("[data-step]");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const [ch, idxStr] = entry.target.getAttribute("data-step").split(":");
+            activateStep(ch, Number(idxStr));
+          }
+        });
+      }, {
+        root: null,
+        rootMargin: "-35% 0px -45% 0px",
+        threshold: 0.05
+      });
+      cards.forEach((c) => observer.observe(c));
+    }
+  }
+
+  /**
+   * 「＋」ピルボタンで開く補足解説モーダルを初期化する
+   */
+  function initModals() {
+    const overlay = document.getElementById("modal-overlay");
+    const kickerEl = document.getElementById("modal-kicker");
+    const titleEl = document.getElementById("modal-title");
+    const bodyEl = document.getElementById("modal-body");
+    const codeEl = document.getElementById("modal-code");
+    const closeBtn = document.getElementById("modal-close");
+    const modals = (window.STUDY_DATA && window.STUDY_DATA.modals) || {};
+
+    if (!overlay || !closeBtn) return;
+
+    function openModal(key) {
+      const m = modals[key];
+      if (!m) return;
+      kickerEl.textContent = m.kicker;
+      kickerEl.style.background = m.soft;
+      kickerEl.style.color = m.color;
+      titleEl.textContent = m.title;
+      bodyEl.innerHTML = m.body;
+      if (m.code) {
+        codeEl.style.display = "block";
+        codeEl.textContent = m.code;
+      } else {
+        codeEl.style.display = "none";
+      }
+      closeBtn.style.background = m.color;
+      overlay.classList.add("is-open");
+    }
+
+    function closeModal() {
+      overlay.classList.remove("is-open");
+    }
+
+    document.addEventListener("click", (ev) => {
+      const trigger = ev.target.closest("[data-modal]");
+      if (trigger) {
+        openModal(trigger.getAttribute("data-modal"));
+      }
+    });
+
+    closeBtn.addEventListener("click", closeModal);
+    overlay.addEventListener("click", (ev) => {
+      if (ev.target === overlay) closeModal();
+    });
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape" && overlay.classList.contains("is-open")) {
+        closeModal();
+      }
+    });
+  }
+
+  /** DOM構築完了後にすべてのモジュールを起動 */
+  document.addEventListener("DOMContentLoaded", () => {
+    initChecklist();
+    initNavigationAndCheatBar();
+    initScrollytelling();
+    initModals();
+    if (window.STUDY_SIMULATORS) window.STUDY_SIMULATORS.initAll();
+    if (window.STUDY_DRILLS) window.STUDY_DRILLS.init();
+  });
+})();

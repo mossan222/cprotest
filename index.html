@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>猿でもわかる！C言語 総合演習（第13回）テスト対策アニメーション解説</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="scenes.js"></script>
+  <script defer src="simulators.js"></script>
+  <script defer src="drills.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <!-- 上部追従ナビゲーション -->
+  <header class="top-nav">
+    <a class="nav-brand" href="#top">
+      <span class="nav-brand-badge">12/23 総合演習</span>
+      <span class="nav-brand-text">C言語アニメーション対策</span>
+    </a>
+    <nav class="nav-links" aria-label="章ナビゲーション">
+      <a class="nav-link is-active" href="#top" data-nav="top" style="--dot-color:#1e293b;"><span class="nav-dot"></span>TOP</a>
+      <a class="nav-link" href="#ch1" data-nav="ch1" style="--dot-color:var(--ch1);"><span class="nav-dot"></span>1. 型と文字列</a>
+      <a class="nav-link" href="#ch2" data-nav="ch2" style="--dot-color:var(--ch2);"><span class="nav-dot"></span>2. 分岐・計算</a>
+      <a class="nav-link" href="#ch3" data-nav="ch3" style="--dot-color:var(--ch3);"><span class="nav-dot"></span>3. 関数・再帰</a>
+      <a class="nav-link" href="#ch4" data-nav="ch4" style="--dot-color:var(--ch4);"><span class="nav-dot"></span>4. ファイル・配列</a>
+      <a class="nav-link" href="#ch5" data-nav="ch5" style="--dot-color:var(--ch5);"><span class="nav-dot"></span>5. 構造体・行列</a>
+      <a class="nav-link" href="#ch6" data-nav="ch6" style="--dot-color:var(--ch6);"><span class="nav-dot"></span>6. 実戦ドリル</a>
+    </nav>
+  </header>
+
+  <!-- 追従ミニチートシートバー -->
+  <div class="cheat-bar" id="cheat-bar">
+    <div class="cheat-bar-main">
+      <div class="cheat-pill">
+        <span class="cheat-tag" id="cheat-tag">全体</span>
+        <code class="cheat-formula" id="cheat-formula">読む問題（出力予測・間違い探し）＋ 書く問題（穴埋め・書き換え）</code>
+      </div>
+      <button class="cheat-toggle-btn" id="cheat-toggle" type="button" aria-expanded="false">メモを見る ▾</button>
+    </div>
+    <div class="cheat-drawer" id="cheat-drawer"></div>
+  </div>
+
+  <!-- 右端の縦スクロール進捗レール -->
+  <aside class="scroll-rail" aria-label="読み進めインジケーター">
+    <a class="rail-dot is-active" href="#top" data-rail="top" title="TOP" style="--dot-color:#1e293b;"></a>
+    <a class="rail-dot" href="#ch1" data-rail="ch1" title="第1章" style="--dot-color:var(--ch1);"></a>
+    <a class="rail-dot" href="#ch2" data-rail="ch2" title="第2章" style="--dot-color:var(--ch2);"></a>
+    <a class="rail-dot" href="#ch3" data-rail="ch3" title="第3章" style="--dot-color:var(--ch3);"></a>
+    <a class="rail-dot" href="#ch4" data-rail="ch4" title="第4章" style="--dot-color:var(--ch4);"></a>
+    <a class="rail-dot" href="#ch5" data-rail="ch5" title="第5章" style="--dot-color:var(--ch5);"></a>
+    <a class="rail-dot" href="#ch6" data-rail="ch6" title="第6章" style="--dot-color:var(--ch6);"></a>
+    <div class="rail-track"><div class="rail-fill" id="rail-fill"></div></div>
+  </aside>
+
+  <button class="back-to-top" id="back-to-top" type="button" title="トップへ戻る">↑</button>
+
+  <main class="page-main">
+    <!-- ================================================================
+         TOP（ファーストビュー & テスト範囲チェックリスト）
+         ================================================================ -->
+    <section id="top" class="hero-section container" data-observe-chapter="top">
+      <div class="hero-grid">
+        <div>
+          <span class="hero-kicker">12月23日（第13回目）1限 1112教室 テスト完全対応</span>
+          <h1 class="hero-title">
+            授業のC言語が<span class="hl-cyan">目で見える</span>！<br>
+            猿でもわかる<span class="hl-orange">総合演習</span>攻略ガイド
+          </h1>
+          <p class="hero-lead">
+            「再帰や掃き出し法、どこがどう動いているのかピンとこない…」<br>
+            難しいですよね。このページは、授業スライドと課題プログラム（<code>6057-7-1.c</code>〜<code>12-1.c</code>）を<strong>スクロール連動の動く図解</strong>に作り直したテスト対策ノートです。下の「実験マシン」や「実戦ドリル17問」を触りながら進めば、読む問題も書く問題も一気にスッキリします！
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#ch1">第1章から読み始める ↓</a>
+            <a class="btn-secondary" href="#ch6">いきなり実戦ドリルへ →</a>
+          </div>
+        </div>
+
+        <div class="hero-stage-card">
+          <div class="hero-svg-wrap">
+            <svg viewBox="0 0 520 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="C言語プログラムの流れ図解">
+              <rect x="14" y="18" width="492" height="264" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+              <text x="260" y="46" text-anchor="middle" font-size="14" font-weight="900" fill="#1e293b">テストで問われるCプログラムの基本構造</text>
+
+              <!-- 流れるベルトコンベア軌道 -->
+              <line x1="80" y1="196" x2="440" y2="196" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/>
+              <line x1="80" y1="196" x2="440" y2="196" stroke="#0284c7" stroke-width="3" class="anim-dash"/>
+              <g class="anim-packet-1">
+                <circle cx="80" cy="196" r="8" fill="#0284c7" stroke="#fff" stroke-width="2"/>
+              </g>
+              <g class="anim-packet-2">
+                <circle cx="80" cy="196" r="8" fill="#ea580c" stroke="#fff" stroke-width="2"/>
+              </g>
+              <g class="anim-packet-3">
+                <circle cx="80" cy="196" r="8" fill="#65a30d" stroke="#fff" stroke-width="2"/>
+              </g>
+
+              <rect x="34" y="72" width="128" height="104" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+              <text x="98" y="102" text-anchor="middle" font-size="13" font-weight="900" fill="#0369a1">① 入力する</text>
+              <text x="98" y="128" text-anchor="middle" font-size="12" font-family="monospace" font-weight="800">scanf / fscanf</text>
+              <text x="98" y="152" text-anchor="middle" font-size="11" fill="#475569">箱(変数・配列)へ</text>
+
+              <path d="M 166 124 L 194 124" stroke="#0f172a" stroke-width="3.5" class="anim-dash"/>
+              <polygon points="198,124 188,118 188,130" fill="#0f172a"/>
+
+              <rect x="200" y="64" width="132" height="118" rx="14" fill="#ffedd5" stroke="#ea580c" stroke-width="2.5"/>
+              <!-- 回転する歯車アクセント -->
+              <g class="anim-spin" transform="translate(314, 80)">
+                <circle cx="0" cy="0" r="9" fill="none" stroke="#ea580c" stroke-width="3" stroke-dasharray="4 3"/>
+                <circle cx="0" cy="0" r="3" fill="#ea580c"/>
+              </g>
+              <text x="266" y="94" text-anchor="middle" font-size="13" font-weight="900" fill="#c2410c">② 計算・整理</text>
+              <text x="266" y="120" text-anchor="middle" font-size="12" font-family="monospace" font-weight="800">if / while / for</text>
+              <text x="266" y="142" text-anchor="middle" font-size="12" font-family="monospace" font-weight="800">関数・再帰</text>
+              <text x="266" y="164" text-anchor="middle" font-size="11" fill="#9a3412">ソート・掃き出し・積分</text>
+
+              <path d="M 336 124 L 364 124" stroke="#0f172a" stroke-width="3.5" class="anim-dash"/>
+              <polygon points="368,124 358,118 358,130" fill="#0f172a"/>
+
+              <rect x="370" y="72" width="118" height="104" rx="14" fill="#ecfccb" stroke="#65a30d" stroke-width="2.5"/>
+              <text x="429" y="102" text-anchor="middle" font-size="13" font-weight="900" fill="#3f6212">③ 出力する</text>
+              <text x="429" y="128" text-anchor="middle" font-size="12" font-family="monospace" font-weight="800">printf / fprintf</text>
+              <text x="429" y="152" text-anchor="middle" font-size="11" fill="#3f6212">return 0; で終了</text>
+
+              <rect x="34" y="218" width="454" height="46" rx="10" fill="#0f172a"/>
+              <text x="261" y="246" text-anchor="middle" font-size="13" font-weight="800" fill="#f8fafc">出題形式：プログラムを読む（出力予測・間違い探し）＆ 書く（穴埋め・書き換え）</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- テスト範囲チェックリスト -->
+      <div class="checklist-panel">
+        <div class="checklist-head">
+          <h2>テスト範囲チェックリスト（理解できたらチェック！）</h2>
+          <div class="progress-pill">
+            <span id="checklist-count">0 / 14 完了</span>
+            <div class="progress-track"><div class="progress-fill" id="checklist-fill"></div></div>
+          </div>
+        </div>
+        <div class="checklist-grid" id="checklist-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         第1章：型・入出力・文字列の箱（水色）
+         ================================================================ -->
+    <section id="ch1" class="chapter-section" data-chapter="ch1" data-observe-chapter="ch1">
+      <div class="chapter-banner">
+        <div class="chapter-banner-inner">
+          <div>
+            <span class="chapter-num">CHAPTER 01</span>
+            <h2>型・入出力・文字列の「箱」</h2>
+            <p>「%f と %lf」「'\0'（ヌル文字）」「strcpy」「scanf の &amp;」——テストの間違い探しで毎回のように狙われる基礎の急所を、メモリの箱で見てみましょう。</p>
+          </div>
+          <div class="chapter-badges">
+            <span class="scope-badge">int / float / double / char</span>
+            <span class="scope-badge">scanf / printf</span>
+            <span class="scope-badge">&lt;string.h&gt; strcpy</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="scrolly-layout">
+          <div class="scrolly-stage-col">
+            <div class="scrolly-stage" id="stage-ch1">
+              <div class="stage-header">
+                <span class="stage-label">STEP 1 / 4</span>
+                <div class="stage-header-right">
+                  <div class="stage-controls">
+                    <button class="stage-ctrl-btn" data-replay="ch1" type="button" title="最初から再生">↻ もう一回</button>
+                    <button class="stage-ctrl-btn" data-pause="ch1" type="button" title="一時停止または再開">⏸ 停止</button>
+                  </div>
+                  <div class="stage-step-dots">
+                    <button class="stage-dot is-active" data-jump-step="ch1:0" type="button" aria-label="Step 1"></button>
+                    <button class="stage-dot" data-jump-step="ch1:1" type="button" aria-label="Step 2"></button>
+                    <button class="stage-dot" data-jump-step="ch1:2" type="button" aria-label="Step 3"></button>
+                    <button class="stage-dot" data-jump-step="ch1:3" type="button" aria-label="Step 4"></button>
+                  </div>
+                </div>
+              </div>
+              <div class="stage-phase-bar"></div>
+              <div class="stage-body"></div>
+              <div class="stage-caption"><span class="stage-caption-text"></span></div>
+            </div>
+          </div>
+
+          <div class="scrolly-steps">
+            <article class="step-card is-active" data-step="ch1:0">
+              <span class="step-badge">1-1 型と書式指定子</span>
+              <h3>変数は「サイズの違う箱」。入り口の形（%d, %lf）を間違えない！</h3>
+              <p>整数を入れるなら <code>int</code>（<code>%d</code>）、高精度な小数なら <code>double</code>（<code>%lf</code>）、1文字だけなら <code>char</code>（<code>%c</code>）を使います。</p>
+              <p>とくに注意したいのが <code>double</code> の入力と、<code>int</code> どうしの割り算です。たとえば <code>5 / 2</code> は <code>2.5</code> ではなく <code>2</code> に切り捨てられてしまいます！</p>
+              <div class="step-actions">
+                <button class="plus-pill" data-modal="format-specifiers" type="button"><span class="plus-icon">＋</span>%f と %lf の違いは？</button>
+                <button class="plus-pill" data-modal="int-division" type="button"><span class="plus-icon">＋</span>なぜ 2 ではなく 2.0 で割るの？</button>
+              </div>
+            </article>
+
+            <article class="step-card" data-step="ch1:1">
+              <span class="step-badge">1-2 文字列の正体（スライド90）</span>
+              <h3>文字列の最後には「ここで終わり！」の番兵 <code>'\0'</code> がいる</h3>
+              <p>C言語に「文字列型」はありません。<code>char say[32];</code> のように1文字の箱をズラッと並べて、最後に <strong>ヌル文字 <code>'\0'</code></strong> を置いて終わりを表します。</p>
+              <p>だから <code>"Hello"</code>（5文字）を入れるのに必要な最小サイズは 5 ではなく <strong><code>char say[6]</code>（5＋1文字）</strong> です。</p>
+            </article>
+
+            <article class="step-card" data-step="ch1:2">
+              <span class="step-badge">1-3 間違い探しの大定番</span>
+              <h3><code>char say[5];</code> に <code>"Hello"</code> を入れると壁を突き破る！</h3>
+              <p><code>char say[5];</code> に <code>strcpy(say, "Hello");</code> をすると、5マス全部が文字で埋まってしまい、最後の <code>'\0'</code> を書き込めません。</p>
+              <p>結果、<code>printf("%s", say);</code> が終端を見つけられず、隣のメモリまで読み続けて予期せぬ文字化けや暴走を起こします。</p>
+              <div class="step-actions">
+                <button class="plus-pill" data-modal="null-char" type="button"><span class="plus-icon">＋</span>ヌル文字 '\0' の詳しいルール</button>
+              </div>
+            </article>
+
+            <article class="step-card" data-step="ch1:3">
+              <span class="step-badge">1-4 strcpy と &amp; の謎</span>
+              <h3>配列は <code>=</code> でコピー不可！<code>scanf("%s", name)</code> に <code>&amp;</code> は不要！</h3>
+              <p>文字列を入れたいときは <code>#include &lt;string.h&gt;</code> を書いて <code>strcpy(say, "Hello");</code> を使います（構造体まるごとなら <code>=</code> が使えますが、文字列配列単体はダメ！）。</p>
+              <p>また <code>scanf</code> では、普通の変数には <code>&amp;</code> を付けますが、配列名（<code>say</code> や <code>p.name</code>）には <strong><code>&amp;</code> を付けない</strong> のがルールです。</p>
+              <div class="ring-note">
+                <div class="ring-note-title">第1章 まとめ公式</div>
+                <div class="ring-note-formula">#include &lt;string.h&gt;
+char say[32];
+strcpy(say, "Hello");     // "=" ではなく strcpy！
+scanf("%s", say);         // 配列に "&amp;" は付けない！</div>
+              </div>
+              <div class="step-actions">
+                <button class="plus-pill" data-modal="amp-rule" type="button"><span class="plus-icon">＋</span>なぜ %s に &amp; が不要なの？</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <h3 class="sim-title">触って試す：文字列サイズ＆ヌル文字診断機 <span class="sim-badge">実験ラボ</span></h3>
+          </div>
+          <div id="sim-ch1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         第2章：分岐・ループ・数値計算（オレンジ）
+         ================================================================ -->
+    <section id="ch2" class="chapter-section" data-chapter="ch2" data-observe-chapter="ch2">
+      <div class="chapter-banner">
+        <div class="chapter-banner-inner">
+          <div>
+            <span class="chapter-num">CHAPTER 02</span>
+            <h2>分岐・ループ・<code>&lt;math.h&gt;</code> 数値計算</h2>
+            <p>二次方程式（7-1/7-3）、二分法（7-2）、そして数値積分（12-1）。<code>if / else if</code> の書き換えと、<code>sqrt / fabs / log</code> の仕組みをアニメーションで追いかけましょう。</p>
+          </div>
+          <div class="chapter-badges">
+            <span class="scope-badge">if / while / for</span>
+            <span class="scope-badge">&lt;math.h&gt; sqrt fabs</span>
+            <span class="scope-badge">課題 7-1〜7-3, 12-1</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="scrolly-layout">
+          <div class="scrolly-stage-col">
+            <div class="scrolly-stage" id="stage-ch2">
+              <div class="stage-header">
+                <span class="stage-label">STEP 1 / 5</span>
+                <div class="stage-header-right">
+                  <div class="stage-controls">
+                    <button class="stage-ctrl-btn" data-replay="ch2" type="button" title="最初から再生">↻ もう一回</button>
+                    <button class="stage-ctrl-btn" data-pause="ch2" type="button" title="一時停止または再開">⏸ 停止</button>
+                  </div>
+                  <div class="stage-step-dots">
+                    <button class="stage-dot is-active" data-jump-step="ch2:0" type="button" aria-label="Step 1"></button>
+                    <button class="stage-dot" data-jump-step="ch2:1" type="button" aria-label="Step 2"></button>
+                    <button class="stage-dot" data-jump-step="ch2:2" type="button" aria-label="Step 3"></button>
+                    <button class="stage-dot" data-jump-step="ch2:3" type="button" aria-label="Step 4"></button>
+                    <button class="stage-dot" data-jump-step="ch2:4" type="button" aria-label="Step 5"></button>
+                  </div>
+                </div>
+              </div>
+              <div class="stage-phase-bar"></div>
+              <div class="stage-body"></div>
+              <div class="stage-caption"><span class="stage-caption-text"></span></div>
+            </div>
+          </div>
+
+          <div class="scrolly-steps">
+            <article class="step-card is-active" data-step="ch2:0">
+              <span class="step-badge">2-1 条件分岐（課題 7-1・7-3）</span>
+              <h3><code>if</code> 3連と <code>if / else if / else</code> はどう違う？</h3>
+              <p>課題 <code>7-1</code> では <code>if</code> を3つ並べ、<code>7-3</code> では <code>else if / else</code> に書き換えました。排他的な条件（どれか1つだけ選ぶ）なら <code>else if</code> を使うと無駄な判定をせず安全です。</p>
+              <p>ちなみに <code>7-1</code> は <code>d &lt; 0</code> を判定する前に <code>sqrt(b*b-4*a*c)</code> を計算している点も要注意です！</p>
+              <div class="step-actions">
+                <button class="plus-pill" data-modal="sqrt-negative" type="button"><span class="plus-icon">＋</span>d &lt; 0 の前に sqrt を呼ぶ罠</button>
+              </div>
+            </article>
+
+            <article class="step-card" data-step="ch2:1">
+              <span class="step-badge">2-2 二分法（課題 7-2）</span>
+              <h3>区間 <code>[l, h]</code> を半分ずつ挟み撃ちにして <code>√n</code> を求める！</h3>
+              <p><code>l = 0, h = n</code> からスタートし、ど真ん中 <code>m = (l + h) / 2</code> を2乗してみます。<code>m * m</code> が <code>n</code> より大きすぎれば上限 <code>h = m</code> に、小さすぎれば下限 <code>l = m</code> に壁を縮めます。</p>
+              <p>1回ごとに候補の範囲が<strong>ちょうど半分</strong>になるため、あっという間に本物の平方根へたどり着きます。</p>
+            </article>
+
+            <article class="step-card" data-step="ch2:2">
+              <span class="step-badge">2-3 fabs による終了判定</span>
+              <h3>ズレがプラスでもマイナスでも <code>fabs(s) &gt; 1e-6</code> で測る！</h3>
+              <p><code>s = m * m - n</code> は、<code>m</code> が小さすぎると<strong>マイナス</strong>になります。もし <code>while (s &gt; 1e-6)</code> と書くと、最初から負のときに1回も動かず終了してしまいます！</p>
+              <p>だから <code>&lt;math.h&gt;</code> の <strong><code>fabs(s)</code>（浮動小数の絶対値）</strong> を使って、0 からの距離が <code>0.000001</code>（<code>1e-6</code>）以下になるまで回します。</p>
+            </article>
+
+            <article class="step-card" data-step="ch2:3">
+              <span class="step-badge">2-4 数値積分（スライド95・課題 12-1）</span>
+              <h3>コンピュータにとって「積分」は長方形を足すだけ！</h3>
+              <p>曲線 <code>f(x) = log(x)</code> の下の面積を求めるには、区間 <code>[a, b]</code> を細かい幅 <code>dx</code> の短冊に切って、<code>f(x) * dx</code>（縦×横）を <code>for</code> ループで全部足し算します。</p>
+              <p>短冊の幅 <code>dx</code> を小さくするほどギザギザが減り、正確な面積に近づきます（課題12-1では <code>dx = 0.0001</code> まで試しましたね）。</p>
+            </article>
+
+            <article class="step-card" data-step="ch2:4">
+              <span class="step-badge">2-5 ループ境界の極意</span>
+              <h3>なぜ <code>x &lt; b</code> ではなく <code>x &lt; b - dx / 2</code> なの？</h3>
+              <p><code>x = a</code> から <code>b - dx</code> まで足せば区間 <code>[a, b]</code> が埋まります。<code>x = b</code> に短冊を置くと右にはみ出してしまいます。</p>
+              <p>さらに小数の足し算 <code>x += dx</code> はわずかな誤差で <code>2.99999999</code> になることがあるため、半幅手前の <strong><code>b - dx / 2</code></strong> を境界にして安全に止めています。</p>
+              <div class="ring-note">
+                <div class="ring-note-title">第2章 まとめ公式</div>
+                <div class="ring-note-formula">while (fabs(m * m - n) &gt; 1e-6) { ... }  // 絶対値は fabs！
+double x, S = 0;                          // S の 0 初期化を忘れずに
+for (x = a; x &lt; b - dx / 2; x += dx) {
+    S = S + f(x) * dx;
+}</div>
+              </div>
+              <div class="step-actions">
+                <button class="plus-pill" data-modal="dx-half" type="button"><span class="plus-icon">＋</span>dx / 2 を引く理由をもっと詳しく</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <h3 class="sim-title">触って試す：二次方程式・二分法・数値積分ラボ <span class="sim-badge">3機能搭載</span></h3>
+          </div>
+          <div id="sim-ch2"></div>
+        </div>
+
+        <details class="code-details">
+          <summary>授業課題コード対照：6057-7-2.c（二分法）と 6057-12-1.c（数値積分）を見る <span>クリックで展開 ▾</span></summary>
+          <div class="sim-split" style="padding:14px;">
+            <div>
+              <div style="font-weight:800; font-size:0.84rem; margin-bottom:6px;">6057-7-2.c（二分法による √n）</div>
+              <pre class="modal-code" style="margin-top:0;">#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+int main(void) {
+    double n, l, h, m, s;
+    scanf("%lf", &amp;n);
+    l = 0; h = n;
+    m = (l + h) / 2;
+    s = m * m - n;
+    while (fabs(s) &gt; 1e-6) {
+        if (s &gt; 0) { h = m; }
+        else       { l = m; }
+        m = (l + h) / 2;
+        s = m * m - n;
+    }
+    printf("√%lf=%lf\n", n, m);
+}</pre>
+            </div>
+            <div>
+              <div style="font-weight:800; font-size:0.84rem; margin-bottom:6px;">6057-12-1.c（数値積分）</div>
+              <pre class="modal-code" style="margin-top:0;">#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+double f(double x) {
+    return log(x);
+}
+int main(void) {
+    double a, b, dx, x, S = 0;
+    scanf("%lf %lf %lf", &amp;a, &amp;b, &amp;dx);
+    for (x = a; x &lt; b - dx / 2; x += dx) {
+        S = S + f(x) * dx;
+    }
+    printf("S = %f\n", S);
+}</pre>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         第3章：関数と再帰（黄緑）
+         ================================================================ -->
+    <section id="ch3" class="chapter-section" data-chapter="ch3" data-observe-chapter="ch3">
+      <div class="chapter-banner">
+        <div class="chapter-banner-inner">
+          <div>
+            <span class="chapter-num">CHAPTER 03</span>
+            <h2>関数と再帰呼び出し</h2>
+            <p>「同じ関数が自分自身を呼ぶと頭が混乱する…」大丈夫！スライド18の階段図をアニメーションにすれば、行き（赤）と帰り（青）が一目でわかります。</p>
+          </div>
+          <div class="chapter-badges">
+            <span class="scope-badge">main / return / 関数</span>
+            <span class="scope-badge">再帰 kai(n) / nCr</span>
+            <span class="scope-badge">課題 8-1, 11-1 / スライド18</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="scrolly-layout">
+          <div class="scrolly-stage-col">
+            <div class="scrolly-stage" id="stage-ch3">
+              <div class="stage-header">
+                <span class="stage-label">STEP 1 / 5</span>
+                <div class="stage-header-right">
+                  <div class="stage-controls">
+                    <button class="stage-ctrl-btn" data-replay="ch3" type="button" title="最初から再生">↻ もう一回</button>
+                    <button class="stage-ctrl-btn" data-pause="ch3" type="button" title="一時停止または再開">⏸ 停止</button>
+                  </div>
+                  <div class="stage-step-dots">
+                    <button class="stage-dot is-active" data-jump-step="ch3:0" type="button" aria-label="Step 1"></button>
+                    <button class="stage-dot" data-jump-step="ch3:1" type="button" aria-label="Step 2"></button>
+                    <button class="stage-dot" data-jump-step="ch3:2" type="button" aria-label="Step 3"></button>
+                    <button class="stage-dot" data-jump-step="ch3:3" type="button" aria-label="Step 4"></button>
+                    <button class="stage-dot" data-jump-step="ch3:4" type="button" aria-label="Step 5"></button>
+                  </div>
+                </div>
+              </div>
+              <div class="stage-phase-bar"></div>
+              <div class="stage-body"></div>
+              <div class="stage-caption"><span class="stage-caption-text"></span></div>
+            </div>
+          </div>
+
+          <div class="scrolly-steps">
+            <article class="step-card is-active" data-step="ch3:0">
+              <span class="step-badge">3-1 関数の基本（課題 8-1）</span>
+              <h3>関数は「材料（引数）を渡して、答え（return）をもらう工場」</h3>
+              <p>課題 <code>8-1</code> では <code>int kai(int n)</code> という関数を作り、中で <code>for</code> ループを回して階乗を求めました。</p>
+              <p><code>main</code> から <code>ans = kai(5);</code> と呼ぶと、工場の計算結果が <code>return ans;</code> を通じて <code>main</code> に戻ってきます。</p>
+            </article>
+
+            <article class="step-card" data-step="ch3:1">
+              <span class="step-badge">3-2 再帰の前半（スライド18）</span>
+              <h3><code>for</code> を使わずに「1つ小さい自分」に丸投げして階段を降りる！</h3>
+              <p>再帰版の <code>kai(5)</code> は、「<code>5 * kai(4)</code> を返したいけど <code>kai(4)</code> がわからないから呼び出そう！」と、計算を保留したまま下へ潜ります。</p>
+              <p><code>kai(5) → kai(4) → kai(3) → kai(2) → kai(1)</code> と階段状に呼び出しが積み重なっていくのが「① 関数呼び出し（赤矢印）」です。</p>
+            </article>
+
+            <article class="step-card" data-step="ch3:2">
+              <span class="step-badge">3-3 一番大事な折り返し地点</span>
+              <h3><code>if (n &lt;= 1) return 1;</code> がないと無限ループで墜落！</h3>
+              <p>一番下の <code>kai(1)</code> まで降りたとき、「もうこれ以上呼ばなくていいよ、答えは <code>1</code> だよ」と止めるのが <strong>終了条件（ベースケース）</strong> です。</p>
+              <p>課題 <code>11-1</code> では <code>0! = 1</code> も扱えるように <code>if (n &lt;= 1) return 1;</code> と書いています。ここを書き忘れるとメモリがパンクします！</p>
+              <div class="step-actions">
+                <button class="plus-pill" data-modal="base-case" type="button"><span class="plus-icon">＋</span>終了条件を忘れるとどうなる？</button>
+              </div>
+            </article>
+
+            <article class="step-card" data-step="ch3:3">
+              <span class="step-badge">3-4 再帰の後半（戻り値フェーズ）</span>
+              <h3>底で <code>1</code> が決まると、ドミノ倒しのように掛け算して戻る！</h3>
+              <p><code>kai(1)</code> が <code>1</code> を返した瞬間、待っていた <code>kai(2)</code> が <code>2 * 1 = 2</code> を計算して返します。</p>
+              <p>続いて <code>3 * 2 = 6</code> → <code>4 * 6 = 24</code> → <code>5 * 24 = 120</code> と階段を駆け上がり、最後に <code>main</code> の <code>ans</code> に <code>120</code> が届きます！</p>
+            </article>
+
+            <article class="step-card" data-step="ch3:4">
+              <span class="step-badge">3-5 組み合わせ nCr（課題 11-1）</span>
+              <h3>関数の中から、さらに再帰関数 <code>kai()</code> を3回呼び出す</h3>
+              <p>課題 <code>11-1</code> では、<code>ncr(n, r)</code> の中で <code>kai(n)</code>、<code>kai(r)</code>、<code>kai(n - r)</code> の3つを呼び出して組み合わせの数を求めました。</p>
+              <p>さらに <code>main</code> の冒頭にある <code>if (n &lt; 0 || r &lt; 0 || n &lt; r) return 1;</code> の異常値ガードもテストでよく問われます。</p>
+              <div class="ring-note">
+                <div class="ring-note-title">第3章 まとめ公式（書き換え問題頻出！）</div>
+                <div class="ring-note-formula">int kai(int n) {
+    if (n &lt;= 1) return 1;     // ① 終了条件（0!も1）
+    return n * kai(n - 1);    // ② 1つ小さい自分を呼ぶ
+}
+int ncr(int n, int r) {
+    return kai(n) / (kai(r) * kai(n - r));
+}</div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <h3 class="sim-title">触って試す：再帰 kai(n) ＆ nCr ステップ実行機 <span class="sim-badge">動きを1段ずつ確認</span></h3>
+          </div>
+          <div id="sim-ch3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         第4章：ファイル入出力と2次元配列（紫）
+         ================================================================ -->
+    <section id="ch4" class="chapter-section" data-chapter="ch4" data-observe-chapter="ch4">
+      <div class="chapter-banner">
+        <div class="chapter-banner-inner">
+          <div>
+            <span class="chapter-num">CHAPTER 04</span>
+            <h2>ファイル操作と2次元配列</h2>
+            <p><code>FILE*</code>・<code>fopen</code>・<code>fscanf</code>・<code>fprintf</code>・<code>fclose</code> の3ステップと、6行×3列の成績表（課題 9-1）を2重ループで一気に埋める仕組みを整理しましょう。</p>
+          </div>
+          <div class="chapter-badges">
+            <span class="scope-badge">FILE* / fopen / fclose</span>
+            <span class="scope-badge">fscanf / fprintf</span>
+            <span class="scope-badge">課題 9-1 / スライド89</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="scrolly-layout">
+          <div class="scrolly-stage-col">
+            <div class="scrolly-stage" id="stage-ch4">
+              <div class="stage-header">
+                <span class="stage-label">STEP 1 / 4</span>
+                <div class="stage-header-right">
+                  <div class="stage-controls">
+                    <button class="stage-ctrl-btn" data-replay="ch4" type="button" title="最初から再生">↻ もう一回</button>
+                    <button class="stage-ctrl-btn" data-pause="ch4" type="button" title="一時停止または再開">⏸ 停止</button>
+                  </div>
+                  <div class="stage-step-dots">
+                    <button class="stage-dot is-active" data-jump-step="ch4:0" type="button" aria-label="Step 1"></button>
+                    <button class="stage-dot" data-jump-step="ch4:1" type="button" aria-label="Step 2"></button>
+                    <button class="stage-dot" data-jump-step="ch4:2" type="button" aria-label="Step 3"></button>
+                    <button class="stage-dot" data-jump-step="ch4:3" type="button" aria-label="Step 4"></button>
+                  </div>
+                </div>
+              </div>
+              <div class="stage-phase-bar"></div>
+              <div class="stage-body"></div>
+              <div class="stage-caption"><span class="stage-caption-text"></span></div>
+            </div>
+          </div>
+
+          <div class="scrolly-steps">
+            <article class="step-card is-active" data-step="ch4:0">
+              <span class="step-badge">4-1 ファイル操作の3手順（スライド89）</span>
+              <h3>「開く → 読み書き → 閉じる」と <code>fp == NULL</code> チェック</h3>
+              <p>ファイルを扱うときは必ず <strong>① <code>fopen()</code> → ② <code>fscanf()</code> / <code>fprintf()</code> → ③ <code>fclose()</code></strong> の順番を守ります。</p>
+              <p>ファイルが見つからなかったときにプログラムが落ちないよう、<code>fopen</code> の直後に <code>if (fp == NULL) return 1;</code> を書くのがお約束です。</p>
+              <div class="step-actions">
+                <button class="plus-pill" data-modal="fprintf-vs-printf" type="button"><span class="plus-icon">＋</span>fprintf と printf の違い</button>
+              </div>
+            </article>
+
+            <article class="step-card" data-step="ch4:1">
+              <span class="step-badge">4-2 3つのオープンモード</span>
+              <h3><code>"r"</code> は読込、<code>"w"</code> は全消し上書き、<code>"a"</code> は末尾に追記！</h3>
+              <p>第2引数のモード指定は必ずダブルクォーテーション <code>"..."</code> で囲みます（<code>'r'</code> はエラーのもと！）。</p>
+              <p>とくに <strong><code>"w"</code> は既存の中身を消して最初から書き直す</strong> 点、<strong><code>"a"</code> は残したまま末尾に書き足す</strong> 点の違いが穴埋めでよく出ます。</p>
+              <div class="step-actions">
+                <button class="plus-pill" data-modal="file-modes" type="button"><span class="plus-icon">＋</span>"r" / "w" / "a" の動作まとめ</button>
+              </div>
+            </article>
+
+            <article class="step-card" data-step="ch4:2">
+              <span class="step-badge">4-3 2次元配列へ読込（課題 9-1）</span>
+              <h3><code>score[6][3]</code> の棚に <code>fscanf</code> で5人分の点数を流し込む</h3>
+              <p>課題 <code>9-1</code> の配列 <code>float score[6][3] = { 0 };</code> は、縦6行（5人＋科目平均行）×横3列（logic, cpro, 個人平均）の表です。</p>
+              <p>まず <code>for (i = 0; i &lt; 5; i++)</code> で <code>fscanf(fp, "%f %f", &amp;score[i][0], &amp;score[i][1]);</code> と読み込み、読み終わったらすぐ <code>fclose(fp);</code> しています。</p>
+            </article>
+
+            <article class="step-card" data-step="ch4:3">
+              <span class="step-badge">4-4 横平均と縦平均の2重ループ</span>
+              <h3>行番号 <code>i</code> と列番号 <code>j</code> を入れ替えてタテ・ヨコ集計！</h3>
+              <p>個人平均は「同じ行 <code>i</code> の列0と列1」を足して <code>/ 2</code> し、<code>score[i][2]</code> に入れます。</p>
+              <p>科目別平均は外側のループを列 <code>j</code>（0〜2）、内側を行 <code>i</code>（0〜4）にして縦に足し、<code>score[5][j] /= 5;</code> で平均を出します。</p>
+              <div class="ring-note">
+                <div class="ring-note-title">第4章 まとめ公式</div>
+                <div class="ring-note-formula">FILE *fp;
+fp = fopen("sample.txt", "r");       // "w"上書き / "a"追記
+if (fp == NULL) return 1;            // NULLチェック
+fscanf(fp, "%f %f", &amp;a, &amp;b);         // 出力なら fprintf(fp, ...)
+fclose(fp);                          // 閉じ忘れ注意！</div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <h3 class="sim-title">触って試す：ファイル操作 "r" / "w" / "a" 動作ラボ <span class="sim-badge">仮想ディスク</span></h3>
+          </div>
+          <div id="sim-ch4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         第5章：構造体・挿入ソート・掃き出し法（青緑）
+         ================================================================ -->
+    <section id="ch5" class="chapter-section" data-chapter="ch5" data-observe-chapter="ch5">
+      <div class="chapter-banner">
+        <div class="chapter-banner-inner">
+          <div>
+            <span class="chapter-num">CHAPTER 05</span>
+            <h2>構造体・単純挿入ソート・掃き出し法</h2>
+            <p>授業終盤のラスボス3大テーマ！構造体の一括代入、メダル順ソートの <code>j &gt;= 0</code> ルール、そして連立一次方程式を解く掃き出し法（3重ループ）を一気に攻略しましょう。</p>
+          </div>
+          <div class="chapter-badges">
+            <span class="scope-badge">struct / 構造体配列</span>
+            <span class="scope-badge">課題 10-1（挿入ソート）</span>
+            <span class="scope-badge">スライド 25,26,62,77</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="scrolly-layout">
+          <div class="scrolly-stage-col">
+            <div class="scrolly-stage" id="stage-ch5">
+              <div class="stage-header">
+                <span class="stage-label">STEP 1 / 6</span>
+                <div class="stage-header-right">
+                  <div class="stage-controls">
+                    <button class="stage-ctrl-btn" data-replay="ch5" type="button" title="最初から再生">↻ もう一回</button>
+                    <button class="stage-ctrl-btn" data-pause="ch5" type="button" title="一時停止または再開">⏸ 停止</button>
+                  </div>
+                  <div class="stage-step-dots">
+                    <button class="stage-dot is-active" data-jump-step="ch5:0" type="button" aria-label="Step 1"></button>
+                    <button class="stage-dot" data-jump-step="ch5:1" type="button" aria-label="Step 2"></button>
+                    <button class="stage-dot" data-jump-step="ch5:2" type="button" aria-label="Step 3"></button>
+                    <button class="stage-dot" data-jump-step="ch5:3" type="button" aria-label="Step 4"></button>
+                    <button class="stage-dot" data-jump-step="ch5:4" type="button" aria-label="Step 5"></button>
+                    <button class="stage-dot" data-jump-step="ch5:5" type="button" aria-label="Step 6"></button>
+                  </div>
+                </div>
+              </div>
+              <div class="stage-phase-bar"></div>
+              <div class="stage-body"></div>
+              <div class="stage-caption"><span class="stage-caption-text"></span></div>
+            </div>
+          </div>
+
+          <div class="scrolly-steps">
+            <article class="step-card is-active" data-step="ch5:0">
+              <span class="step-badge">5-1 構造体を使う前（スライド26左）</span>
+              <h3>バラバラ配列だと「コピーだけで4行（しかも strcpy 混在）」</h3>
+              <p>100人分の成績を <code>name[100][32]</code>, <code>logic[100]</code>, <code>cpro[100]</code>, <code>ave[100]</code> と別々の配列にすると、3番目を4番目に移すだけでも全配列を1つずつコピーしないといけません。</p>
+              <p>しかも <code>name</code> だけは文字列なので <code>strcpy(name[4], name[3]);</code> が必要で、ミスが起きやすいです。</p>
+            </article>
+
+            <article class="step-card" data-step="ch5:1">
+              <span class="step-badge">5-2 構造体配列の威力（スライド25・26右）</span>
+              <h3><code>struct</code> で1つにまとめれば <code>p[4] = p[3];</code> の1行で完了！</h3>
+              <p><code>struct seiseki p[100];</code> のように構造体の配列を作ると、メンバ変数（<code>name</code> も数値も全部）が1つのパックになります。</p>
+              <p>おかげで <code>p[4] = p[3];</code> と書くだけで <code>name</code> 配列まで丸ごと一括コピーできます。定義の最後 <strong><code>};</code> のセミコロン</strong> を忘れずに！</p>
+              <div class="step-actions">
+                <button class="plus-pill" data-modal="struct-semicolon" type="button"><span class="plus-icon">＋</span>struct 定義のセミコロン罠</button>
+              </div>
+            </article>
+
+            <article class="step-card" data-step="ch5:2">
+              <span class="step-badge">5-3 単純挿入ソート前半（課題 10-1）</span>
+              <h3>並べ替え済みの右から、負けた国を右隣へズラしていく</h3>
+              <p>トランプの手札を並べるように、左側は「すでに強い順」だと考えます。次の国 <code>tmp = table[i];</code> を手に取り、<code>j = i - 1</code> から左へ比べていきます。</p>
+              <p><code>tmp</code> よりメダルが少ない国が見つかったら、<code>table[j + 1] = table[j];</code> で右に1マスどかします（構造体だから1行で移動できる！）。</p>
+            </article>
+
+            <article class="step-card" data-step="ch5:3">
+              <span class="step-badge">5-4 挿入ソート後半と条件順序の罠</span>
+              <h3>空いた <code>table[j + 1]</code> に挿入！<code>j &gt;= 0</code> は必ず左に！</h3>
+              <p>ループが止まったら、空いた場所 <code>j + 1</code> に <code>tmp</code> を入れます。同点なら「銀→銅」の順で比べる条件式も課題 <code>10-1</code> の見どころです。</p>
+              <p>そしてテスト最頻出の罠が <strong><code>while (j &gt;= 0 &amp;&amp; ...)</code></strong>。<code>j &gt;= 0</code> を左に書かないと <code>j = -1</code> のときに配列外参照を起こします！</p>
+              <div class="step-actions">
+                <button class="plus-pill" data-modal="short-circuit" type="button"><span class="plus-icon">＋</span>なぜ j &gt;= 0 を左に書くの？</button>
+              </div>
+            </article>
+
+            <article class="step-card" data-step="ch5:4">
+              <span class="step-badge">5-5 掃き出し法・操作A（スライド62・77）</span>
+              <h3>まずは着目行 <code>i</code> の対角成分を <code>1</code> にする！</h3>
+              <p>連立一次方程式を解く掃き出し法は、外側の <code>i</code> ループで着目行・着目列を <code>0 → 1 → 2</code> と動かします。</p>
+              <p>操作Aでは対角成分の値 <code>p = a[i][i]</code> を<strong>必ず別変数に保存</strong>し、<code>k</code> ループでその行の右辺まで全部 <code>p</code> で割ります。</p>
+              <div class="step-actions">
+                <button class="plus-pill" data-modal="pivot-save" type="button"><span class="plus-icon">＋</span>なぜ p と c を保存するの？</button>
+              </div>
+            </article>
+
+            <article class="step-card" data-step="ch5:5">
+              <span class="step-badge">5-6 掃き出し法・操作B（スライド62・77）</span>
+              <h3>着目行以外の行 <code>j</code> から「<code>i</code>行の <code>c</code> 倍」を引いて <code>0</code> に！</h3>
+              <p>操作Bでは <code>j</code> ループで着目行（<code>j == i</code>）以外の行を順に見て、消したい値 <code>c = a[j][i]</code> を保存します。</p>
+              <p>あとは <code>k</code> ループで <code>a[j][k] -= c * a[i][k];</code> を右辺まで計算すれば、着目列がきれいに <code>0</code> に掃除されます！</p>
+              <div class="ring-note">
+                <div class="ring-note-title">第5章 まとめ公式</div>
+                <div class="ring-note-formula">// 挿入ソート：j &gt;= 0 が左！
+while (j &gt;= 0 &amp;&amp; tmp.gold &gt; table[j].gold) {
+    table[j + 1] = table[j]; j--;
+}
+table[j + 1] = tmp;</div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-head">
+            <h3 class="sim-title">触って試す：挿入ソート ＆ 掃き出し法 1ステップ再生機 <span class="sim-badge">コード同期</span></h3>
+          </div>
+          <div id="sim-ch5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         第6章：テスト直前・実戦ドリル（赤）
+         ================================================================ -->
+    <section id="ch6" class="chapter-section" data-chapter="ch6" data-observe-chapter="ch6">
+      <div class="chapter-banner">
+        <div class="chapter-banner-inner">
+          <div>
+            <span class="chapter-num">CHAPTER 06</span>
+            <h2>テスト直前・実戦ドリル（全17問）</h2>
+            <p>テスト範囲スライドの「プログラムを読む問題（出力予測・間違い探し）」と「プログラムを書く問題（穴埋め・書き換え）」を本番形式で演習しよう！</p>
+          </div>
+          <div class="chapter-badges">
+            <span class="scope-badge">間違い探し 6問</span>
+            <span class="scope-badge">出力予測 5問</span>
+            <span class="scope-badge">穴埋め・書き換え 6問</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div id="drill-root"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <strong>C言語 総合演習（12月23日 第13回目）テスト対策アニメーション解説サイト</strong><br>
+    授業スライド・課題プログラム（<code>6057-7-1.c</code>〜<code>6057-12-1.c</code>）準拠 ／ テスト範囲全網羅版
+  </footer>
+
+  <!-- 「＋」補足解説モーダル -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <span class="modal-kicker" id="modal-kicker">補足メモ</span>
+      <h3 id="modal-title">タイトル</h3>
+      <div class="modal-body" id="modal-body"></div>
+      <pre class="modal-code" id="modal-code"></pre>
+      <div class="modal-close-wrap">
+        <button class="modal-close-btn" id="modal-close" type="button" aria-label="閉じる">×</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
