@@ -76,6 +76,17 @@ body {
   overflow-x: clip;
 }
 
+section[id] {
+  scroll-margin-top: calc(var(--nav-h) + var(--cheat-h) + 10px);
+}
+
+button,
+a,
+select,
+input {
+  touch-action: manipulation;
+}
+
 /* ==========================================================================
  * 1. 上部固定ナビゲーション & 追従チートシートバー
  * ========================================================================== */
@@ -1494,44 +1505,7 @@ body {
   color: #fff;
 }
 
-@media (max-width: 900px) {
-  .hero-grid,
-  .scrolly-layout,
-  .sim-split {
-    grid-template-columns: 1fr;
-  }
-
-  .scrolly-stage-col {
-    top: calc(var(--nav-h) + var(--cheat-h) + 6px);
-  }
-
-  .stage-body {
-    min-height: 220px;
-    padding: 12px;
-  }
-
-  .step-card {
-    margin-bottom: 22vh;
-  }
-
-  .scroll-rail {
-    display: none;
-  }
-}
-
-@media (max-width: 600px) {
-  .nav-brand-text {
-    display: none;
-  }
-
-  .cheat-formula {
-    max-width: 56vw;
-  }
-
-  .sim-card {
-    padding: 16px;
-  }
-}
+/* 旧簡易メディアクエリはセクション10の完全スマホ対応ルールに統合 */
 
 /* ==========================================================================
  * 9. マルチフェーズ・ステージ再生UI ＆ SVG/HTML アニメーションキーフレーム
@@ -1792,4 +1766,354 @@ body {
   12% { opacity: 1; }
   88% { opacity: 1; }
   100% { opacity: 0; transform: translateX(350px); }
+}
+
+/* ==========================================================================
+ * 10. スマートフォン・タブレット完全対応（レスポンシブ＆タッチ最適化）
+ * ========================================================================== */
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mobile-progress-track {
+  display: none;
+  width: 100%;
+  height: 3px;
+  background: var(--border-soft);
+}
+
+.mobile-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--ch1), var(--ch2), var(--ch3), var(--ch4), var(--ch5), var(--ch6));
+  transition: width 0.1s linear;
+}
+
+.stage-collapse-btn {
+  display: none;
+}
+
+.scrolly-stage.is-collapsed .stage-phase-bar,
+.scrolly-stage.is-collapsed .stage-body,
+.scrolly-stage.is-collapsed .stage-caption {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --nav-h: 50px;
+    --cheat-h: 38px;
+  }
+
+  .mobile-progress-track {
+    display: block;
+  }
+
+  .scroll-rail {
+    display: none;
+  }
+
+  .hero-grid,
+  .scrolly-layout,
+  .sim-split {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .scrolly-stage-col {
+    top: calc(var(--nav-h) + var(--cheat-h) + 6px);
+  }
+
+  .stage-header {
+    padding: 6px 10px;
+    font-size: 0.76rem;
+    gap: 6px;
+  }
+
+  .stage-label {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .stage-header-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .stage-collapse-btn {
+    display: inline-flex;
+  }
+
+  .stage-dot {
+    width: 12px;
+    height: 12px;
+  }
+
+  .stage-phase-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 6px 10px;
+    gap: 5px;
+  }
+
+  .stage-phase-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .stage-phase-pill {
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 0.72rem;
+    padding: 3px 9px;
+  }
+
+  .stage-body {
+    min-height: 155px;
+    max-height: 29vh;
+    padding: 8px 10px;
+  }
+
+  .stage-body svg {
+    max-height: 26vh;
+    width: auto;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .stage-caption {
+    padding: 6px 10px;
+    font-size: 0.76rem;
+    line-height: 1.4;
+  }
+
+  .scrolly-steps {
+    padding: 6px 0 24px;
+  }
+
+  .step-card {
+    margin-bottom: 16vh;
+    padding: 16px 15px;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 0 12px;
+  }
+
+  .top-nav {
+    padding: 0 10px;
+    gap: 6px;
+  }
+
+  .nav-brand-text {
+    display: none;
+  }
+
+  .nav-brand-badge {
+    font-size: 0.68rem;
+    padding: 2px 7px;
+  }
+
+  .nav-link {
+    padding: 5px 9px;
+    font-size: 0.78rem;
+  }
+
+  .cheat-bar-main {
+    padding: 5px 10px;
+    gap: 8px;
+  }
+
+  .cheat-tag {
+    font-size: 0.68rem;
+    padding: 1px 7px;
+  }
+
+  .cheat-formula {
+    max-width: 46vw;
+    font-size: 0.74rem;
+    padding: 2px 7px;
+  }
+
+  .cheat-toggle-btn {
+    font-size: 0.72rem;
+    padding: 3px 8px;
+  }
+
+  .cheat-drawer {
+    padding: 8px 12px 10px;
+    font-size: 0.82rem;
+  }
+
+  .hero-section {
+    padding: 20px 0 32px;
+  }
+
+  .hero-lead {
+    font-size: 0.94rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-stage-card {
+    padding: 12px;
+  }
+
+  .checklist-panel {
+    padding: 16px 14px;
+    margin-top: 22px;
+  }
+
+  .checklist-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .progress-track {
+    width: 120px;
+  }
+
+  .chapter-banner {
+    padding: 26px 14px;
+    margin-bottom: 20px;
+  }
+
+  .chapter-banner p {
+    font-size: 0.9rem;
+  }
+
+  .scope-badge {
+    font-size: 0.72rem;
+    padding: 3px 8px;
+  }
+
+  .step-card h3 {
+    font-size: 1.04rem;
+  }
+
+  .step-card p {
+    font-size: 0.9rem;
+  }
+
+  .plus-pill {
+    font-size: 0.78rem;
+    padding: 5px 12px 5px 7px;
+  }
+
+  .sim-card {
+    padding: 14px 12px;
+    border-radius: 12px;
+    margin-top: 20px;
+  }
+
+  .sim-title {
+    font-size: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .sim-controls {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .sim-field {
+    font-size: 0.84rem;
+  }
+
+  /* iOS Safari での入力フォーカス時自動ズーム防止 */
+  .sim-input,
+  .sim-select {
+    font-size: 16px;
+    padding: 6px 8px;
+  }
+
+  .sim-btn,
+  .tab-btn {
+    min-height: 36px;
+    font-size: 0.8rem;
+    padding: 6px 12px;
+  }
+
+  .mem-cell {
+    min-width: 38px;
+    padding: 4px 3px;
+  }
+
+  .code-box,
+  .ring-note-formula,
+  .modal-code {
+    font-size: 0.76rem;
+    line-height: 1.55;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ring-note {
+    padding: 16px 14px 14px 22px;
+  }
+
+  .drill-score-bar {
+    padding: 14px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .drill-item {
+    padding: 14px;
+  }
+
+  .choice-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .choice-btn {
+    min-height: 44px;
+    font-size: 0.84rem;
+  }
+
+  .blank-select {
+    font-size: 0.82rem;
+    min-height: 32px;
+    padding: 3px 6px;
+    max-width: 100%;
+  }
+
+  .modal-overlay {
+    padding: 12px;
+  }
+
+  .modal-card {
+    padding: 20px 16px 24px;
+    max-height: 88vh;
+    border-radius: 16px;
+  }
+
+  .modal-close-btn {
+    width: 48px;
+    height: 48px;
+  }
+
+  .back-to-top {
+    right: 12px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    width: 42px;
+    height: 42px;
+  }
+
+  .site-footer {
+    padding: 26px 14px calc(28px + env(safe-area-inset-bottom, 0px));
+  }
 }

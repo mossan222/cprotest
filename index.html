@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>猿でもわかる！C言語 総合演習（第13回）テスト対策アニメーション解説</title>
   <link rel="stylesheet" href="styles.css">
   <script defer src="data.js"></script>
@@ -39,6 +39,7 @@
       <button class="cheat-toggle-btn" id="cheat-toggle" type="button" aria-expanded="false">メモを見る ▾</button>
     </div>
     <div class="cheat-drawer" id="cheat-drawer"></div>
+    <div class="mobile-progress-track" aria-hidden="true"><div class="mobile-progress-fill" id="mobile-progress-fill"></div></div>
   </div>
 
   <!-- 右端の縦スクロール進捗レール -->
@@ -172,6 +173,7 @@
                   <div class="stage-controls">
                     <button class="stage-ctrl-btn" data-replay="ch1" type="button" title="最初から再生">↻ もう一回</button>
                     <button class="stage-ctrl-btn" data-pause="ch1" type="button" title="一時停止または再開">⏸ 停止</button>
+                    <button class="stage-ctrl-btn stage-collapse-btn" data-collapse-stage="ch1" type="button" aria-expanded="true">▲ 隠す</button>
                   </div>
                   <div class="stage-step-dots">
                     <button class="stage-dot is-active" data-jump-step="ch1:0" type="button" aria-label="Step 1"></button>
@@ -273,6 +275,7 @@ scanf("%s", say);         // 配列に "&amp;" は付けない！</div>
                   <div class="stage-controls">
                     <button class="stage-ctrl-btn" data-replay="ch2" type="button" title="最初から再生">↻ もう一回</button>
                     <button class="stage-ctrl-btn" data-pause="ch2" type="button" title="一時停止または再開">⏸ 停止</button>
+                    <button class="stage-ctrl-btn stage-collapse-btn" data-collapse-stage="ch2" type="button" aria-expanded="true">▲ 隠す</button>
                   </div>
                   <div class="stage-step-dots">
                     <button class="stage-dot is-active" data-jump-step="ch2:0" type="button" aria-label="Step 1"></button>
@@ -420,6 +423,7 @@ int main(void) {
                   <div class="stage-controls">
                     <button class="stage-ctrl-btn" data-replay="ch3" type="button" title="最初から再生">↻ もう一回</button>
                     <button class="stage-ctrl-btn" data-pause="ch3" type="button" title="一時停止または再開">⏸ 停止</button>
+                    <button class="stage-ctrl-btn stage-collapse-btn" data-collapse-stage="ch3" type="button" aria-expanded="true">▲ 隠す</button>
                   </div>
                   <div class="stage-step-dots">
                     <button class="stage-dot is-active" data-jump-step="ch3:0" type="button" aria-label="Step 1"></button>
@@ -525,6 +529,7 @@ int ncr(int n, int r) {
                   <div class="stage-controls">
                     <button class="stage-ctrl-btn" data-replay="ch4" type="button" title="最初から再生">↻ もう一回</button>
                     <button class="stage-ctrl-btn" data-pause="ch4" type="button" title="一時停止または再開">⏸ 停止</button>
+                    <button class="stage-ctrl-btn stage-collapse-btn" data-collapse-stage="ch4" type="button" aria-expanded="true">▲ 隠す</button>
                   </div>
                   <div class="stage-step-dots">
                     <button class="stage-dot is-active" data-jump-step="ch4:0" type="button" aria-label="Step 1"></button>
@@ -623,6 +628,7 @@ fclose(fp);                          // 閉じ忘れ注意！</div>
                   <div class="stage-controls">
                     <button class="stage-ctrl-btn" data-replay="ch5" type="button" title="最初から再生">↻ もう一回</button>
                     <button class="stage-ctrl-btn" data-pause="ch5" type="button" title="一時停止または再開">⏸ 停止</button>
+                    <button class="stage-ctrl-btn stage-collapse-btn" data-collapse-stage="ch5" type="button" aria-expanded="true">▲ 隠す</button>
                   </div>
                   <div class="stage-step-dots">
                     <button class="stage-dot is-active" data-jump-step="ch5:0" type="button" aria-label="Step 1"></button>

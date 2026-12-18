@@ -73,6 +73,8 @@
     const cheatDrawer = document.getElementById("cheat-drawer");
     const cheatToggle = document.getElementById("cheat-toggle");
     const railFill = document.getElementById("rail-fill");
+    const mobileFill = document.getElementById("mobile-progress-fill");
+    const navLinksEl = document.querySelector(".nav-links");
     const backBtn = document.getElementById("back-to-top");
     const sheets = (window.STUDY_DATA && window.STUDY_DATA.cheatSheets) || {};
 
@@ -105,7 +107,16 @@
       }
 
       document.querySelectorAll("[data-nav]").forEach((el) => {
-        el.classList.toggle("is-active", el.getAttribute("data-nav") === chId);
+        const active = el.getAttribute("data-nav") === chId;
+        el.classList.toggle("is-active", active);
+        if (active && navLinksEl && window.innerWidth <= 900) {
+          const targetLeft = el.offsetLeft - (navLinksEl.clientWidth / 2) + (el.offsetWidth / 2);
+          if (typeof navLinksEl.scrollTo === "function") {
+            navLinksEl.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+          } else {
+            navLinksEl.scrollLeft = Math.max(0, targetLeft);
+          }
+        }
       });
       document.querySelectorAll("[data-rail]").forEach((el) => {
         el.classList.toggle("is-active", el.getAttribute("data-rail") === chId);
@@ -118,6 +129,7 @@
       const docH = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docH > 0 ? Math.min(100, Math.max(0, (scrollY / docH) * 100)) : 0;
       if (railFill) railFill.style.height = `${pct}%`;
+      if (mobileFill) mobileFill.style.width = `${pct}%`;
       if (backBtn) backBtn.classList.toggle("is-visible", scrollY > 420);
 
       // 画面上部から約1/3の位置にかかっている章を現在章とする
@@ -167,7 +179,7 @@
       });
     });
 
-    // ステージ再生・一時停止・フェーズジャンプのイベント委譲
+    // ステージ再生・一時停止・折りたたみ・フェーズジャンプのイベント委譲
     document.addEventListener("click", (ev) => {
       const replayBtn = ev.target.closest("[data-replay]");
       if (replayBtn) {
@@ -179,6 +191,17 @@
         window.STUDY_SCENES.togglePause(pauseBtn.getAttribute("data-pause"));
         return;
       }
+      const collapseBtn = ev.target.closest("[data-collapse-stage]");
+      if (collapseBtn) {
+        const ch = collapseBtn.getAttribute("data-collapse-stage");
+        const stageEl = document.getElementById(`stage-${ch}`);
+        if (stageEl) {
+          const collapsed = stageEl.classList.toggle("is-collapsed");
+          collapseBtn.textContent = collapsed ? "▼ 図解" : "▲ 隠す";
+          collapseBtn.setAttribute("aria-expanded", String(!collapsed));
+        }
+        return;
+      }
       const phaseBtn = ev.target.closest("[data-phase-jump]");
       if (phaseBtn) {
         const [ch, pIdx] = phaseBtn.getAttribute("data-phase-jump").split(":");
@@ -186,22 +209,36 @@
       }
     });
 
-    // IntersectionObserver で画面中央付近に入ったカードをアクティブにする
+    // IntersectionObserver で画面内の注目カードをアクティブにする（デスクトップ/モバイル切替対応）
     const cards = document.querySelectorAll("[data-step]");
     if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const [ch, idxStr] = entry.target.getAttribute("data-step").split(":");
-            activateStep(ch, Number(idxStr));
-          }
+      const mq = window.matchMedia("(max-width: 900px)");
+      let observer = null;
+
+      function rebuildObserver() {
+        if (observer) observer.disconnect();
+        const rootMargin = mq.matches ? "-48% 0px -22% 0px" : "-35% 0px -45% 0px";
+        observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const [ch, idxStr] = entry.target.getAttribute("data-step").split(":");
+              activateStep(ch, Number(idxStr));
+            }
+          });
+        }, {
+          root: null,
+          rootMargin,
+          threshold: 0.05
         });
-      }, {
-        root: null,
-        rootMargin: "-35% 0px -45% 0px",
-        threshold: 0.05
-      });
-      cards.forEach((c) => observer.observe(c));
+        cards.forEach((c) => observer.observe(c));
+      }
+
+      rebuildObserver();
+      if (typeof mq.addEventListener === "function") {
+        mq.addEventListener("change", rebuildObserver);
+      } else if (typeof mq.addListener === "function") {
+        mq.addListener(rebuildObserver);
+      }
     }
   }
 

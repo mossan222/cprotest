@@ -207,7 +207,7 @@ window.STUDY_SIMULATORS = (function () {
           <button id="bi-reset" class="sim-btn is-outline" type="button">リセット</button>
         </div>
         <div id="bi-bar" style="margin-bottom:12px;"></div>
-        <div style="max-height:220px; overflow:auto;">
+        <div class="table-scroll" style="max-height:220px; overflow:auto;">
           <table class="data-table">
             <thead><tr><th>回数</th><th>l (下限)</th><th>h (上限)</th><th>m = (l+h)/2</th><th>s = m*m - n</th><th>判定</th></tr></thead>
             <tbody id="bi-tbody"></tbody>
@@ -305,7 +305,7 @@ window.STUDY_SIMULATORS = (function () {
           </label>
           <span id="int-stats" style="font-size:0.88rem; font-weight:800;"></span>
         </div>
-        <canvas id="int-canvas" width="640" height="240" style="width:100%; max-width:640px; border:1px solid var(--border); border-radius:10px; background:#fff;"></canvas>
+        <canvas id="int-canvas" width="640" height="240" style="width:100%; max-width:640px; height:auto; display:block; border:1px solid var(--border); border-radius:10px; background:#fff;"></canvas>
       `;
       const dxEl = document.getElementById("int-dx");
       const statsEl = document.getElementById("int-stats");
@@ -664,10 +664,12 @@ window.STUDY_SIMULATORS = (function () {
         </div>
         <div class="sim-split">
           <div>
-            <table class="data-table">
-              <thead><tr><th>添字</th><th>name</th><th>gold</th><th>silver</th><th>bronze</th></tr></thead>
-              <tbody id="sort-tbody"></tbody>
-            </table>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead><tr><th>添字</th><th>name</th><th>gold</th><th>silver</th><th>bronze</th></tr></thead>
+                <tbody id="sort-tbody"></tbody>
+              </table>
+            </div>
             <div id="sort-msg" class="feedback-box" style="margin-top:10px;"></div>
           </div>
           <div id="sort-code"></div>
@@ -782,10 +784,12 @@ window.STUDY_SIMULATORS = (function () {
         </div>
         <div class="sim-split">
           <div>
-            <table class="data-table">
-              <thead><tr><th>行</th><th>x1</th><th>x2</th><th>x3</th><th>右辺 b</th></tr></thead>
-              <tbody id="gs-tbody"></tbody>
-            </table>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead><tr><th>行</th><th>x1</th><th>x2</th><th>x3</th><th>右辺 b</th></tr></thead>
+                <tbody id="gs-tbody"></tbody>
+              </table>
+            </div>
             <div id="gs-msg" class="feedback-box" style="margin-top:10px;"></div>
           </div>
           <div id="gs-code"></div>
