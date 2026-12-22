@@ -9,6 +9,7 @@
   <script defer src="scenes.js"></script>
   <script defer src="simulators.js"></script>
   <script defer src="drills.js"></script>
+  <script defer src="mock_exam.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -26,6 +27,7 @@
       <a class="nav-link" href="#ch4" data-nav="ch4" style="--dot-color:var(--ch4);"><span class="nav-dot"></span>4. ファイル・配列</a>
       <a class="nav-link" href="#ch5" data-nav="ch5" style="--dot-color:var(--ch5);"><span class="nav-dot"></span>5. 構造体・行列</a>
       <a class="nav-link" href="#ch6" data-nav="ch6" style="--dot-color:var(--ch6);"><span class="nav-dot"></span>6. 実戦ドリル</a>
+      <a class="nav-link" href="#ch7" data-nav="ch7" style="--dot-color:var(--ch7);"><span class="nav-dot"></span>7. 模擬テスト</a>
     </nav>
   </header>
 
@@ -51,6 +53,7 @@
     <a class="rail-dot" href="#ch4" data-rail="ch4" title="第4章" style="--dot-color:var(--ch4);"></a>
     <a class="rail-dot" href="#ch5" data-rail="ch5" title="第5章" style="--dot-color:var(--ch5);"></a>
     <a class="rail-dot" href="#ch6" data-rail="ch6" title="第6章" style="--dot-color:var(--ch6);"></a>
+    <a class="rail-dot" href="#ch7" data-rail="ch7" title="第7章 模擬テスト" style="--dot-color:var(--ch7);"></a>
     <div class="rail-track"><div class="rail-fill" id="rail-fill"></div></div>
   </aside>
 
@@ -75,6 +78,7 @@
           <div class="hero-actions">
             <a class="btn-primary" href="#ch1">第1章から読み始める ↓</a>
             <a class="btn-secondary" href="#ch6">いきなり実戦ドリルへ →</a>
+            <a class="btn-secondary" href="#ch7">本番形式 模擬テストへ →</a>
           </div>
         </div>
 
@@ -739,6 +743,30 @@ table[j + 1] = tmp;</div>
 
       <div class="container">
         <div id="drill-root"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         第7章：本番形式・期末予想模擬テスト（青）
+         ================================================================ -->
+    <section id="ch7" class="chapter-section" data-chapter="ch7" data-observe-chapter="ch7">
+      <div class="chapter-banner">
+        <div class="chapter-banner-inner">
+          <div>
+            <span class="chapter-num">CHAPTER 07</span>
+            <h2>本番形式・期末予想模擬テスト（100点満点）</h2>
+            <p>中間テスト（11/11）と完全同形式の4大問＋別パターン予想2選！60分タイマー付きで本番さながらに解き、一括自動採点＆自己採点で弱点を最終チェックしよう。</p>
+          </div>
+          <div class="chapter-badges">
+            <span class="scope-badge">60分タイマー付き</span>
+            <span class="scope-badge">問1〜問4（100点満点）</span>
+            <span class="scope-badge">自動採点＋自己採点</span>
+            <span class="scope-badge">印刷対応</span>
+          </div>
+        </div>
+      </div>
+      <div class="container">
+        <div id="mock-exam-root"></div>
       </div>
     </section>
   </main>

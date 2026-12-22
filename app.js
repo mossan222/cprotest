@@ -317,5 +317,6 @@
     initModals();
     if (window.STUDY_SIMULATORS) window.STUDY_SIMULATORS.initAll();
     if (window.STUDY_DRILLS) window.STUDY_DRILLS.init();
+    if (window.STUDY_MOCK_EXAM) window.STUDY_MOCK_EXAM.init();
   });
 })();
