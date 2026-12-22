@@ -38,14 +38,31 @@ window.STUDY_DRILLS = (function () {
     if (!root || !data) return;
 
     const totalCount = data.bugs.length + data.predict.length + data.fill.length;
+    const passLine = Math.ceil(totalCount * 0.8);
     let solved = loadSolved();
     let activeTab = "bugs";
+    let activeFilter = "all";
+
+    /** 難易度レベルから表示用ラベルとCSSクラスを返す */
+    function getLevelMeta(level) {
+      if (level === "oni") return { label: "★★ 鬼難問", cls: "is-oni", cardCls: "is-oni" };
+      if (level === "hard") return { label: "★ 上級", cls: "is-hard", cardCls: "is-hard" };
+      return { label: "基本", cls: "is-basic", cardCls: "" };
+    }
+
+    /** 現在の難易度フィルターに合致するか判定 */
+    function matchesFilter(q) {
+      const lv = q.level || "basic";
+      if (activeFilter === "basic") return lv === "basic";
+      if (activeFilter === "hard") return lv === "hard" || lv === "oni";
+      return true;
+    }
 
     root.innerHTML = `
       <div class="drill-score-bar">
         <div>
           <strong style="font-size:1.05rem;">総合スコア：<span id="drill-score-num">0</span> / ${totalCount} 問クリア</strong>
-          <div id="drill-score-msg" style="font-size:0.84rem; color:var(--ink-muted);">目指せ 14問以上（80%合格ライン）！</div>
+          <div id="drill-score-msg" style="font-size:0.84rem; color:var(--ink-muted);">目指せ ${passLine}問以上（80%合格ライン）！</div>
         </div>
         <div class="drill-score-controls">
           <div class="progress-track drill-progress-track">
@@ -61,6 +78,13 @@ window.STUDY_DRILLS = (function () {
         <button class="tab-btn" data-drill-tab="fill" type="button">③ 穴埋め・書き換え（${data.fill.length}問）</button>
       </div>
 
+      <div class="drill-filter-row" role="group" aria-label="難易度フィルター">
+        <span class="drill-filter-label">難易度：</span>
+        <button class="filter-btn is-active" data-drill-filter="all" type="button">すべて表示</button>
+        <button class="filter-btn" data-drill-filter="basic" type="button">基本のみ</button>
+        <button class="filter-btn is-hard-btn" data-drill-filter="hard" type="button">★ 上級・鬼難問のみ</button>
+      </div>
+
       <div id="drill-list"></div>
     `;
 
@@ -74,10 +98,10 @@ window.STUDY_DRILLS = (function () {
       const msgEl = document.getElementById("drill-score-msg");
       if (count >= totalCount) {
         msgEl.innerHTML = `<span class="stamp stamp-ok">完全制覇！</span> 全${totalCount}問クリアです！本番も自信を持っていきましょう。`;
-      } else if (count >= 14) {
-        msgEl.innerHTML = `<span class="stamp stamp-ok">合格ライン突破</span> 達成率 ${pct}%！残りも仕上げよう。`;
+      } else if (count >= passLine) {
+        msgEl.innerHTML = `<span class="stamp stamp-ok">合格ライン突破</span> 達成率 ${pct}%！鬼難問まで全部制覇しよう。`;
       } else {
-        msgEl.textContent = `達成率 ${pct}% — 目指せ 14問以上（80%合格ライン）！`;
+        msgEl.textContent = `達成率 ${pct}% — 目指せ ${passLine}問以上（80%合格ライン）！`;
       }
     }
 
@@ -90,6 +114,8 @@ window.STUDY_DRILLS = (function () {
     /** ① 間違い探しタブを描画 */
     function renderBugs() {
       listEl.innerHTML = data.bugs.map((q, idx) => {
+        if (!matchesFilter(q)) return "";
+        const meta = getLevelMeta(q.level);
         const isDone = !!solved[q.id];
         const linesHtml = q.lines.map((line, lIdx) => {
           const lineNo = lIdx + 1;
@@ -98,9 +124,12 @@ window.STUDY_DRILLS = (function () {
         }).join("");
 
         return `
-          <div class="drill-item" id="card-${q.id}">
+          <div class="drill-item ${meta.cardCls}" id="card-${q.id}">
             <div class="drill-item-head">
-              <span class="drill-q-num">Q${idx + 1}・間違い探し</span>
+              <div class="drill-q-meta">
+                <span class="drill-q-num">Q${idx + 1}・間違い探し</span>
+                <span class="level-badge ${meta.cls}">${meta.label}</span>
+              </div>
               <span id="badge-${q.id}">${isDone ? '<span class="stamp stamp-ok">クリア済み</span>' : '<span style="font-size:0.8rem; color:var(--ink-light);">怪しい行をクリック</span>'}</span>
             </div>
             <h4 style="margin:0 0 6px;">${esc(q.title)}</h4>
@@ -144,6 +173,8 @@ window.STUDY_DRILLS = (function () {
     /** ② 出力予測タブを描画 */
     function renderPredict() {
       listEl.innerHTML = data.predict.map((q, idx) => {
+        if (!matchesFilter(q)) return "";
+        const meta = getLevelMeta(q.level);
         const isDone = !!solved[q.id];
         const choicesHtml = q.choices.map((c, cIdx) => {
           const cls = isDone && cIdx === q.answer ? "is-correct" : "";
@@ -151,9 +182,12 @@ window.STUDY_DRILLS = (function () {
         }).join("");
 
         return `
-          <div class="drill-item" id="card-${q.id}">
+          <div class="drill-item ${meta.cardCls}" id="card-${q.id}">
             <div class="drill-item-head">
-              <span class="drill-q-num">Q${idx + 1}・出力予測</span>
+              <div class="drill-q-meta">
+                <span class="drill-q-num">Q${idx + 1}・出力予測</span>
+                <span class="level-badge ${meta.cls}">${meta.label}</span>
+              </div>
               <span id="badge-${q.id}">${isDone ? '<span class="stamp stamp-ok">クリア済み</span>' : ""}</span>
             </div>
             <h4 style="margin:0 0 8px;">${esc(q.title)}</h4>
@@ -198,6 +232,8 @@ window.STUDY_DRILLS = (function () {
     /** ③ 穴埋め・書き換えタブを描画 */
     function renderFill() {
       listEl.innerHTML = data.fill.map((q, idx) => {
+        if (!matchesFilter(q)) return "";
+        const meta = getLevelMeta(q.level);
         const isDone = !!solved[q.id];
         let renderedCode = esc(q.template);
         q.blanks.forEach((b) => {
@@ -210,9 +246,12 @@ window.STUDY_DRILLS = (function () {
         });
 
         return `
-          <div class="drill-item" id="card-${q.id}">
+          <div class="drill-item ${meta.cardCls}" id="card-${q.id}">
             <div class="drill-item-head">
-              <span class="drill-q-num">Q${idx + 1}・穴埋め・書き換え</span>
+              <div class="drill-q-meta">
+                <span class="drill-q-num">Q${idx + 1}・穴埋め・書き換え</span>
+                <span class="level-badge ${meta.cls}">${meta.label}</span>
+              </div>
               <span id="badge-${q.id}">${isDone ? '<span class="stamp stamp-ok">クリア済み</span>' : ""}</span>
             </div>
             <h4 style="margin:0 0 6px;">${esc(q.title)}</h4>
@@ -275,6 +314,15 @@ window.STUDY_DRILLS = (function () {
         root.querySelectorAll("[data-drill-tab]").forEach((b) => b.classList.remove("is-active"));
         btn.classList.add("is-active");
         activeTab = btn.getAttribute("data-drill-tab");
+        renderActiveTab();
+      });
+    });
+
+    root.querySelectorAll("[data-drill-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        root.querySelectorAll("[data-drill-filter]").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        activeFilter = btn.getAttribute("data-drill-filter");
         renderActiveTab();
       });
     });
