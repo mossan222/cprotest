@@ -47,8 +47,8 @@ window.STUDY_DRILLS = (function () {
           <strong style="font-size:1.05rem;">総合スコア：<span id="drill-score-num">0</span> / ${totalCount} 問クリア</strong>
           <div id="drill-score-msg" style="font-size:0.84rem; color:var(--ink-muted);">目指せ 14問以上（80%合格ライン）！</div>
         </div>
-        <div style="display:flex; align-items:center; gap:12px;">
-          <div class="progress-track" style="width:180px;">
+        <div class="drill-score-controls">
+          <div class="progress-track drill-progress-track">
             <div id="drill-score-fill" class="progress-fill" style="background:linear-gradient(90deg, var(--ch2), var(--ch6));"></div>
           </div>
           <button id="drill-reset-btn" class="sim-btn is-outline" type="button">記録をリセット</button>

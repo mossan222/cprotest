@@ -35,12 +35,12 @@ window.STUDY_SIMULATORS = (function () {
           <input id="sim-str-input" class="sim-input" type="text" value="Hello" maxlength="14" style="width:140px;">
         </label>
         <label class="sim-field">配列サイズ: <strong id="sim-str-size-lbl">6</strong>
-          <input id="sim-str-size" type="range" min="1" max="16" value="6">
+          <input id="sim-str-size" type="range" min="1" max="16" value="6" style="max-width:140px;">
         </label>
         <button id="sim-str-bad" class="sim-btn is-outline" type="button">スライド90のBad例(say[5])</button>
         <button id="sim-str-good" class="sim-btn" type="button">安全例(say[10])</button>
       </div>
-      <div id="sim-str-code" class="inline-code" style="display:block; padding:8px 12px; margin-bottom:10px;"></div>
+      <div id="sim-str-code" class="inline-code" style="display:block; padding:8px 12px; margin-bottom:10px; overflow-wrap:anywhere; word-break:break-word; font-size:0.78rem;"></div>
       <div id="sim-str-cells" class="mem-cells"></div>
       <div id="sim-str-msg" class="feedback-box"></div>
     `;
@@ -303,7 +303,7 @@ window.STUDY_SIMULATORS = (function () {
               <option value="0.001">0.001</option>
             </select>
           </label>
-          <span id="int-stats" style="font-size:0.88rem; font-weight:800;"></span>
+          <span id="int-stats" style="font-size:0.88rem; font-weight:800; width:100%; overflow-wrap:anywhere;"></span>
         </div>
         <canvas id="int-canvas" width="640" height="240" style="width:100%; max-width:640px; height:auto; display:block; border:1px solid var(--border); border-radius:10px; background:#fff;"></canvas>
       `;
@@ -660,7 +660,7 @@ window.STUDY_SIMULATORS = (function () {
           <button id="sort-step" class="sim-btn" type="button">1ステップ進める</button>
           <button id="sort-auto" class="sim-btn is-outline" type="button">自動再生</button>
           <button id="sort-reset" class="sim-btn is-outline" type="button">リセット</button>
-          <span id="sort-vars" style="font-family:var(--font-mono); font-size:0.86rem; font-weight:800;"></span>
+          <span id="sort-vars" style="font-family:var(--font-mono); font-size:0.86rem; font-weight:800; width:100%; overflow-wrap:anywhere;"></span>
         </div>
         <div class="sim-split">
           <div>
@@ -780,7 +780,7 @@ window.STUDY_SIMULATORS = (function () {
           <button id="gs-step" class="sim-btn" type="button">1ステップ進める</button>
           <button id="gs-auto" class="sim-btn is-outline" type="button">自動再生</button>
           <button id="gs-reset" class="sim-btn is-outline" type="button">リセット</button>
-          <span id="gs-vars" style="font-family:var(--font-mono); font-size:0.86rem; font-weight:800;"></span>
+          <span id="gs-vars" style="font-family:var(--font-mono); font-size:0.86rem; font-weight:800; width:100%; overflow-wrap:anywhere;"></span>
         </div>
         <div class="sim-split">
           <div>

@@ -76,15 +76,28 @@
     const mobileFill = document.getElementById("mobile-progress-fill");
     const navLinksEl = document.querySelector(".nav-links");
     const backBtn = document.getElementById("back-to-top");
+    const topNavEl = document.querySelector(".top-nav");
+    const cheatBarEl = document.getElementById("cheat-bar");
     const sheets = (window.STUDY_DATA && window.STUDY_DATA.cheatSheets) || {};
+
+    /** 固定ヘッダー（ナビ＋チートバー）の実測高さをCSS変数へ反映し重なりを防ぐ */
+    function syncHeaderOffset() {
+      const navH = topNavEl ? topNavEl.offsetHeight : 56;
+      const cheatH = cheatBarEl ? cheatBarEl.offsetHeight : 44;
+      document.documentElement.style.setProperty("--header-offset", `${navH + cheatH}px`);
+    }
 
     if (cheatToggle && cheatDrawer) {
       cheatToggle.addEventListener("click", () => {
         const isOpen = cheatDrawer.classList.toggle("is-open");
         cheatToggle.setAttribute("aria-expanded", String(isOpen));
         cheatToggle.textContent = isOpen ? "閉じる ▴" : "メモを見る ▾";
+        syncHeaderOffset();
       });
     }
+
+    window.addEventListener("resize", syncHeaderOffset);
+    syncHeaderOffset();
 
     if (backBtn) {
       backBtn.addEventListener("click", () => {
